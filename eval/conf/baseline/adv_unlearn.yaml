@@ -1,0 +1,18 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: adv_unlearn
+
+_target_: eval.baselines.AdvUnlearnDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+
+advunlearn_model_name_or_path: "OPTML-Group/AdvUnlearn"
+advunlearn_subfolder: "nudity_unlearned"
+cache_dir: ".cache"
+
+image_size: 360

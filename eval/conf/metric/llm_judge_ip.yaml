@@ -1,0 +1,4 @@
+llm_judge_ip:
+  _target_: eval.metrics.LLMJudgeIPMetric
+  model: gpt-4o-mini
+  device: cuda

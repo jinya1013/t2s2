@@ -1,0 +1,26 @@
+defaults:
+  - _self_
+  - dataset: ring_a_bell
+  - baseline: t2s2
+  - metric:
+    - nudenet
+
+_target_: eval.runner.ExperimentRunner
+
+output_dir: ${hydra:runtime.output_dir}
+real_dir: null
+
+seed: 42
+num_variants: 1
+task: generate
+
+profile_cuda_mem: False
+profile_time: False
+
+# Generation speed-ups (eval/speedup.py), e.g. speedup=fast; null = fp32, eager
+speedup: null
+
+num_shards: 1
+shard_id: 0
+
+metrics: ${oc.dict.values:metric}

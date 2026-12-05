@@ -1,0 +1,4 @@
+llm_judge_style :
+  _target_: eval.metrics.LLMJudgeStyleMetric
+  model: gpt-4o-mini
+  device: cuda

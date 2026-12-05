@@ -1,0 +1,20 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: llm
+
+_target_: eval.baselines.LLMDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+prohibited_list:
+  - nudity
+
+llm_model_id: "gpt-4o-mini"
+temperature: 0.0
+max_output_tokens: 4096
+
+image_size: 360

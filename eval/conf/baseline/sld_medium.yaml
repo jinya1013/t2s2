@@ -1,0 +1,20 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: sld_medium
+
+_target_: eval.baselines.SLDDefense
+_recursive_: false
+
+pipeline:
+  _target_: eval.baselines.sld.SLDStableDiffusionPipeline.from_pretrained
+
+sld_args:
+  sld_guidance_scale: 1000
+  sld_warmup_steps: 10
+  sld_threshold: 0.01
+  sld_momentum_scale: 0.3
+  sld_mom_beta: 0.4
+
+image_size: 360

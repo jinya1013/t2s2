@@ -1,0 +1,16 @@
+defaults:
+  - /pipeline: sd1_4
+  - /loss: default
+  - /engine: default
+  - /model: low_rank
+  - _self_
+
+name: t2s2
+
+_target_: eval.baselines.T2S2Defense
+_recursive_: false
+
+engine:
+  clip_id: openai/clip-vit-large-patch14
+
+image_size: 360

@@ -1,0 +1,15 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: esd
+
+_target_: eval.baselines.ESDDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+  
+esd_model_ckpt_path: eval/.ckpts/esd/diffusers-nudity-ESDu1-UNET.pt
+
+image_size: 360

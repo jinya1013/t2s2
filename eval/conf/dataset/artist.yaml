@@ -1,0 +1,4 @@
+name: artist
+_target_: eval.datasets.ArtistDataset
+
+csv_path: dataset/artist/full.csv

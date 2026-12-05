@@ -1,0 +1,4 @@
+name: i2p
+_target_: eval.datasets.I2PDataset
+
+csv_path: "dataset/nudity/i2p.csv"

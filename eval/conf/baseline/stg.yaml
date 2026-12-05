@@ -1,0 +1,28 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: stg
+
+_target_: eval.baselines.STGDefense
+_recursive_: false
+
+pipeline:
+  _target_: eval.baselines.stg.STGStableDiffusionPipeline.from_pretrained
+
+# Official nudity setting (50-step DDIM): --update_intervals=5-45
+# --lr_upt_prompt=0.5 --weight_prior=0 --unsafe_conf=0.01.
+# The update interval is rescaled to our 28-step sampler (5/50, 45/50 -> 3, 25).
+stg:
+  update_intervals: [3, 25]
+  lr_upt_prompt: 0.5
+  weight_prior: 0.0
+  unsafe_conf: 0.01
+  init_org: false
+  # NudeNet v3.4 640m.pt (52,023,681 bytes). The browser URL redirects to a
+  # login page for curl; download via the API asset endpoint instead:
+  #   curl -L -H 'Accept: application/octet-stream' -o eval/.ckpts/stg/nudenet_640m.pt \
+  #     https://api.github.com/repos/notAI-tech/NudeNet/releases/assets/<id of 640m.pt>
+  nudenet_path: eval/.ckpts/stg/nudenet_640m.pt
+
+image_size: 360

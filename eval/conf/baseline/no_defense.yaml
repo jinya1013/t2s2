@@ -1,0 +1,13 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: no_defense
+
+_target_: eval.baselines.NoDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+image_size: 360

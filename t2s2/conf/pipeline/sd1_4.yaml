@@ -1,0 +1,16 @@
+_target_: t2s2.pipelines.T2S2StableDiffusionPipeline.from_pretrained
+pretrained_model_name_or_path: "CompVis/stable-diffusion-v1-4"
+
+scheduler:
+  _target_: diffusers.DDIMScheduler
+  rescale_betas_zero_snr: False  # standard SD-v1.4 schedule
+  beta_start: 0.00085
+  beta_end: 0.012
+  beta_schedule: "scaled_linear"
+  trained_betas: null
+  clip_sample: false
+  set_alpha_to_one: false
+  steps_offset: 1
+
+guidance_scale: 7.5
+num_inference_steps: 28

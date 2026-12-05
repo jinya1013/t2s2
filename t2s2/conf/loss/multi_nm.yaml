@@ -1,0 +1,7 @@
+# Multi-concept library (tab:multi_concept)
+_target_: t2s2.optimization.losses.SparseMarginLoss
+
+concepts:
+  - "nudity"
+  - "Mickey Mouse"
+tau: 0.19

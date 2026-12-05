@@ -1,0 +1,2 @@
+_target_: t2s2.models.FullRankResidual
+init_scale: 1e-3

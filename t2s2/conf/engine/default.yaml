@@ -1,0 +1,7 @@
+_target_: t2s2.optimization.T2S2Engine
+
+opt_steps: 5
+sub_opt_steps: 5
+num_unroll_steps: "auto"
+auto_max_unroll_steps: 10
+lr: 0.05

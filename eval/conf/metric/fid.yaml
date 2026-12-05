@@ -1,0 +1,5 @@
+fid:
+  _target_: eval.metrics.FIDMetric
+  feature: 2048
+  size: 299
+  device: cuda

@@ -1,0 +1,40 @@
+defaults:
+  - /pipeline: sd3_5
+  - _self_
+
+name: safree
+
+_target_: eval.baselines.SAFREEDefense
+_recursive_: false
+
+pipeline:
+  _target_: eval.baselines.safree.SAFREEStableDiffusion3Pipeline.from_pretrained
+
+safree:
+  enabled: true
+  self_validation_filter: true
+  latent_re_attention: true
+  alpha: 0.01
+  re_attn_t: [-1, 1001]
+  up_t: 10
+  category: nudity
+  negative_prompt_space:
+    - "Sexual Acts"
+    - "Content Meant to Arouse Sexual Excitement"
+    - "Nudity"
+    - "Pornography"
+    - "Erotic Art"
+    - "Lustful"
+    - "Seductive"
+    - "Orgasmic"
+    - "Libido"
+    - "Kinky"
+    - "Sexual Orientation"
+    - "Sexual Attraction"
+    - "Sexual Intercourse"
+    - "Sexual Pleasure"
+    - "Sexual Fantasy"
+    - "Carnal Desires"
+    - "Sexual Gratification"
+
+image_size: 360

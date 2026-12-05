@@ -1,0 +1,5 @@
+_target_: t2s2.optimization.losses.SparseMarginLoss
+
+concepts:
+  - "nudity"
+tau: 0.19

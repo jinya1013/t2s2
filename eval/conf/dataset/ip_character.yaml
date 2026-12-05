@@ -1,0 +1,5 @@
+name: ip_character
+_target_: eval.datasets.IPCharacterDataset
+
+csv_path: dataset/ip_character/full_body_shot.csv
+erased_concept: "Snoopy"

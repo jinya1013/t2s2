@@ -1,0 +1,11 @@
+_target_: t2s2.pipelines.T2S2StableDiffusion3Pipeline.from_pretrained
+pretrained_model_name_or_path: "stabilityai/stable-diffusion-3.5-medium"
+torch_dtype: ${torch:bfloat16}
+
+scheduler:
+  _target_: t2s2.schedulers.FlowMatchEulerDiscreteScheduler
+  num_train_timesteps: 1000
+  shift: 1.0
+
+guidance_scale: 4.0
+num_inference_steps: 28

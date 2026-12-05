@@ -1,0 +1,24 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: gloce
+
+_target_: eval.baselines.GLoCEDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+gloce_model_ckpt_paths:
+  - "eval/.ckpts/gloce"
+
+find_module_name: "unet_ca_out"
+degen_rank: 2
+gate_rank: 1
+update_rank: 16
+eta: 5
+st_timestep: 5
+last_layer: "up_blocks.3.attentions.2.transformer_blocks.0.attn2.to_out.0"
+
+image_size: 360

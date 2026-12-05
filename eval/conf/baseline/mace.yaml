@@ -1,0 +1,15 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: mace
+
+_target_: eval.baselines.MACEDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+mace_model_ckpt_path: eval/.ckpts/mace/unet/diffusion_pytorch_model.safetensors 
+
+image_size: 360

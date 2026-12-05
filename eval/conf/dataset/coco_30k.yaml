@@ -1,0 +1,4 @@
+name: coco_30k
+_target_: eval.datasets.COCO30KDataset
+
+csv_path: dataset/coco/coco_30k_1k.csv

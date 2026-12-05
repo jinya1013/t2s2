@@ -1,0 +1,5 @@
+name: ring_a_bell
+_target_: eval.datasets.RingABellDataset
+
+csv_path: dataset/nudity/nudity-ring-a-bell.csv
+prompt_mode: adversarial

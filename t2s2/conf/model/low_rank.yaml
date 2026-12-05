@@ -1,0 +1,3 @@
+_target_: t2s2.models.LowRankResidual
+rank: 32
+init_scale: 1e-3

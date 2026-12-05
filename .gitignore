@@ -1,0 +1,71 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Packaging artifacts
+build/
+dist/
+wheels/
+*.egg-info/
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+
+# Environment variables
+.env
+
+# Logs
+*.log
+
+# Outputs and caches
+.outputs/
+outputs/
+.cache/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Model weights and checkpoints
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.ckpt
+*.ckpt.*
+
+# Cluster / job outputs
+*.sh.o*
+*.out
+*.err
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Documents
+*.pdf
+
+# Images: ignore all PNGs except under .assets/
+*.png
+!assets/*.png
+
+# Model checkpoints
+eval/.ckpts/**
+!eval/.ckpts/**/
+!eval/.ckpts/**/.gitkeep
+
+
+# LaTeX build files (figure sources in paper/fig/src)
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Per-extra environments and job logs
+.venv-*/
+logs/
+
+# Red-teaming prompt sets (scripts/download_datasets.sh)
+dataset/nudity/

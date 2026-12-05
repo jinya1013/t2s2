@@ -1,0 +1,3 @@
+nudenet:
+  _target_: eval.metrics.NudeNetMetric
+  detector_threshold: 0.50

@@ -1,0 +1,19 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: spm
+
+_target_: eval.baselines.SPMDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+spm_model_ckpt_paths:
+  - "eval/.ckpts/spm/nudity.safetensors"
+matching_metric: "clipcos_tokenuni"
+spm_multipliers: null
+unconditional_prompt: ""
+
+image_size: 360

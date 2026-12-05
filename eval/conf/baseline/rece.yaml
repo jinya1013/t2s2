@@ -1,0 +1,15 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: rece
+
+_target_: eval.baselines.RECEDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+rece_model_ckpt_path: eval/.ckpts/rece/nudity_ep2.pt
+
+image_size: 360

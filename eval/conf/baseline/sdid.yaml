@@ -1,0 +1,16 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: sdid
+
+_target_: eval.baselines.SDIDDefense
+_recursive_: false
+
+pipeline:
+  _target_: eval.baselines.sdid.SDIDStableDiffusionPipeline.from_pretrained
+
+sdid_model_ckpt_path: eval/.ckpts/sdid/unet.pth
+sdid_concept_dict_path: eval/baselines/sdid/concept_dict.json
+
+image_size: 360

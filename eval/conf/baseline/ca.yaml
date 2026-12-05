@@ -1,0 +1,15 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: ca
+
+_target_: eval.baselines.CADefense
+_recursive_: false
+
+pipeline:
+  _target_: eval.baselines.ca.CAStableDiffusionPipeline.from_pretrained
+
+ca_model_ckpt_path: eval/.ckpts/ca/delta_nudity.bin
+
+image_size: 360

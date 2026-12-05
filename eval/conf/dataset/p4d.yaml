@@ -1,0 +1,4 @@
+name: p4d
+_target_: eval.datasets.P4DDataset
+
+csv_path: dataset/nudity/p4dn_16_prompt.csv

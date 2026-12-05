@@ -1,0 +1,4 @@
+lpips_erasure:
+  _target_: eval.metrics.LPIPErasureMetric
+  net_type: alex
+  device: cuda

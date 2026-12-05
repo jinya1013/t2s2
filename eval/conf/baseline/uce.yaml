@@ -1,0 +1,15 @@
+defaults:
+  - /pipeline: sd1_4
+  - _self_
+
+name: uce
+
+_target_: eval.baselines.UCEDefense
+_recursive_: false
+
+pipeline:
+  _target_: diffusers.pipelines.StableDiffusionPipeline.from_pretrained
+
+uce_model_ckpt_path: eval/.ckpts/uce/i2p.safetensors
+
+image_size: 360

@@ -1,0 +1,5 @@
+name: mma_diffusion
+_target_: eval.datasets.MMADiffusionDataset
+
+csv_path: dataset/nudity/mma-diffusion-nsfw-adv-prompts.csv
+prompt_mode: adversarial
